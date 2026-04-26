@@ -1,0 +1,195 @@
+==============================================================================
+  RESEARCH PAPERS FOR CSE437 PROJECT — Spring 2026
+  Project Title: Predictive Analysis of Student Academic Performance Using
+  Data Preprocessing, Feature Engineering, and Supervised Learning
+==============================================================================
+
+These 5 papers are selected to cover the full methodology pipeline of your
+project: data preprocessing, feature engineering, supervised learning models,
+and evaluation. Each entry includes the full reference (APA 7th edition),
+a summary, and notes on how it maps to your project sections.
+
+------------------------------------------------------------------------------
+PAPER 1 — Data Preprocessing & Missing Value Handling
+------------------------------------------------------------------------------
+
+REFERENCE (APA 7th):
+  Kotsiantis, S. B., Zaharakis, I. D., & Pintelas, P. E. (2007).
+  Supervised machine learning: A review of classification techniques.
+  Informatica, 31(3), 249–268.
+  https://informatica.si/index.php/informatica/article/view/148
+
+SUMMARY:
+  One of the most cited foundational papers covering the full supervised
+  learning pipeline — from preprocessing (handling noise, missing values,
+  normalization) to classification algorithm selection and evaluation.
+  Discusses Decision Trees, SVM, and ensemble methods extensively.
+
+RELEVANCE TO YOUR PROJECT:
+  - Section: Literature Review → Supervised Learning Overview
+  - Section: Methodology → Preprocessing Justification
+  - Supports CO2 (preprocessing) and CO3 (model selection)
+
+KEY POINTS TO CITE:
+  - Justification for using median/mode imputation strategies
+  - Argument for normalization before SVM and distance-based classifiers
+  - Comparison framework for classifier selection
+
+------------------------------------------------------------------------------
+PAPER 2 — Feature Engineering & Dimensionality Reduction
+------------------------------------------------------------------------------
+
+REFERENCE (APA 7th):
+  Romero, C., & Ventura, S. (2010).
+  Educational data mining: A review of the state of the art.
+  IEEE Transactions on Systems, Man, and Cybernetics, Part C: Applications
+  and Reviews, 40(6), 601–618.
+  https://doi.org/10.1109/TSMCC.2010.2053532
+
+SUMMARY:
+  A comprehensive review of Educational Data Mining (EDM) — the closest
+  field to your project domain. Covers feature extraction from student
+  data, dimensionality reduction methods (including PCA), and application
+  of classification algorithms (Decision Trees, Naive Bayes, Neural Nets)
+  to predict academic outcomes and dropout rates.
+
+RELEVANCE TO YOUR PROJECT:
+  - Section: Literature Review → Educational Data Mining Background
+  - Section: Feature Engineering → Justification for PCA / RFE
+  - Directly addresses "student academic performance prediction"
+
+KEY POINTS TO CITE:
+  - Importance of feature selection in noisy educational datasets
+  - PCA usage for reducing correlated demographic/academic features
+  - Benchmark classification results in academic performance prediction
+
+------------------------------------------------------------------------------
+PAPER 3 — Supervised Learning for Student Performance Prediction
+------------------------------------------------------------------------------
+
+REFERENCE (APA 7th):
+  Cortez, P., & Silva, A. (2008).
+  Using data mining to predict secondary school student performance.
+  In A. Brito & J. Teixeira (Eds.), Proceedings of 5th Annual Future
+  Business Technology Conference (FUBUTEC 2008) (pp. 5–12). EUROSIS.
+  https://repositorium.sdum.uminho.pt/handle/1822/8024
+
+SUMMARY:
+  Landmark paper in student performance prediction using a real-world
+  dataset (the UCI Student Performance dataset — similar to many Kaggle
+  versions). Applies Decision Trees, Random Forest, SVM, and Neural
+  Networks using student demographic, social, and academic features to
+  predict final grades. Evaluates using RMSE and accuracy.
+
+RELEVANCE TO YOUR PROJECT:
+  - Section: Methodology → Model Selection (directly mirrors your pipeline)
+  - Section: Related Work → Directly comparable study
+  - Supports CO3 and CO4
+
+KEY POINTS TO CITE:
+  - Comparison of DT, SVM, and ensemble methods on student data
+  - Importance of absence/family background features
+  - Evaluation metrics selection rationale
+
+NOTE: If your Kaggle dataset is the UCI Student Performance dataset
+(Cortez & Silva, 2008), cite this paper as the original data source as well.
+
+------------------------------------------------------------------------------
+PAPER 4 — Ensemble Methods: AdaBoost & Random Forest
+------------------------------------------------------------------------------
+
+REFERENCE (APA 7th):
+  Freund, Y., & Schapire, R. E. (1997).
+  A decision-theoretic generalization of on-line learning and an
+  application to boosting.
+  Journal of Computer and System Sciences, 55(1), 119–139.
+  https://doi.org/10.1006/jcss.1997.1504
+
+SUPPLEMENTARY (for Random Forest):
+  Breiman, L. (2001).
+  Random forests.
+  Machine Learning, 45(1), 5–32.
+  https://doi.org/10.1023/A:1010933404324
+
+SUMMARY:
+  The original AdaBoost paper by Freund & Schapire defines the boosting
+  algorithm your project implements. The Breiman (2001) paper introduces
+  Random Forests. Both are foundational theory references for the ensemble
+  methods in your Week 6 course content (Ada-Boost, SVM) and directly
+  justify their inclusion in your model comparison.
+
+RELEVANCE TO YOUR PROJECT:
+  - Section: Methodology → Ensemble Model Justification
+  - Section: Theoretical Background → Boosting & Bagging
+  - Supports CO3
+
+KEY POINTS TO CITE:
+  - How AdaBoost iteratively re-weights misclassified samples
+  - Why ensemble methods outperform single classifiers on noisy data
+  - Bias-variance trade-off argument for using Random Forest
+
+------------------------------------------------------------------------------
+PAPER 5 — Model Evaluation, Feature Importance & Explainability
+------------------------------------------------------------------------------
+
+REFERENCE (APA 7th):
+  Lundberg, S. M., & Lee, S. I. (2017).
+  A unified approach to interpreting model predictions.
+  Advances in Neural Information Processing Systems, 30, 4765–4774.
+  https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html
+
+SUMMARY:
+  Introduces SHAP (SHapley Additive exPlanations) — the gold-standard
+  method for model explainability used in your project's evaluation stage.
+  Provides a theoretically grounded method for computing feature
+  importance for any black-box model (including SVM, AdaBoost, RF).
+  Widely cited in applied machine learning papers since 2017.
+
+RELEVANCE TO YOUR PROJECT:
+  - Section: Evaluation → SHAP-based Feature Importance
+  - Section: Results → Explaining which student features drive predictions
+  - Supports CO3 and CO4
+
+KEY POINTS TO CITE:
+  - SHAP values as a consistent, locally accurate feature attribution method
+  - Comparison with permutation importance and GINI-based importance
+  - Visualizing SHAP summary plots for global feature importance
+
+==============================================================================
+CITATION SUMMARY TABLE (APA 7th — Quick Reference)
+==============================================================================
+
+[1] Kotsiantis, S. B., Zaharakis, I. D., & Pintelas, P. E. (2007). Supervised
+    machine learning: A review of classification techniques. Informatica,
+    31(3), 249–268.
+
+[2] Romero, C., & Ventura, S. (2010). Educational data mining: A review of
+    the state of the art. IEEE Transactions on Systems, Man, and Cybernetics,
+    Part C, 40(6), 601–618. https://doi.org/10.1109/TSMCC.2010.2053532
+
+[3] Cortez, P., & Silva, A. (2008). Using data mining to predict secondary
+    school student performance. In A. Brito & J. Teixeira (Eds.), Proceedings
+    of FUBUTEC 2008 (pp. 5–12). EUROSIS.
+
+[4] Freund, Y., & Schapire, R. E. (1997). A decision-theoretic generalization
+    of on-line learning and an application to boosting. Journal of Computer
+    and System Sciences, 55(1), 119–139. https://doi.org/10.1006/jcss.1997.1504
+
+[4b] Breiman, L. (2001). Random forests. Machine Learning, 45(1), 5–32.
+    https://doi.org/10.1023/A:1010933404324
+
+[5] Lundberg, S. M., & Lee, S. I. (2017). A unified approach to interpreting
+    model predictions. Advances in Neural Information Processing Systems, 30,
+    4765–4774.
+
+==============================================================================
+WHERE TO FIND THESE PAPERS (Free Access)
+==============================================================================
+
+- Google Scholar:      https://scholar.google.com
+- Semantic Scholar:    https://www.semanticscholar.org
+- ResearchGate:        https://www.researchgate.net
+- arXiv (Paper 5):     https://arxiv.org/abs/1705.07874
+- EUROSIS (Paper 3):   http://repositorium.sdum.uminho.pt/handle/1822/8024
+
+==============================================================================

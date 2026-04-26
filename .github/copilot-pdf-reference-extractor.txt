@@ -1,0 +1,147 @@
+==============================================================================
+  GITHUB COPILOT INSTRUCTIONS — PDF REFERENCE EXTRACTION
+  Task: Extract and format academic references from uploaded research PDFs
+  Output: A single formatted .txt file with all references in APA 7th edition
+==============================================================================
+
+## TASK DESCRIPTION
+
+You will be given one or more academic research paper PDFs. For each PDF:
+1. Read and extract all reference/bibliography entries from the "References"
+   or "Bibliography" section (usually at the end of the paper).
+2. Reformat every reference into APA 7th Edition format.
+3. Deduplicate any references that appear across multiple papers.
+4. Combine all references into a single consolidated .txt output file.
+
+---
+
+## INPUT
+
+- File type: PDF (one or more research papers)
+- You may receive the PDFs as file paths or base64-encoded content.
+- Each paper may contain 10–60 references in its bibliography section.
+
+---
+
+## OUTPUT FORMAT
+
+Save the result as a plain .txt file with the following structure:
+
+----------------------------------------------------------------------
+CONSOLIDATED REFERENCE LIST
+Generated from: [list the PDF filenames provided]
+Format: APA 7th Edition
+----------------------------------------------------------------------
+
+[1] Author, A. A., & Author, B. B. (Year). Title of article. Journal Name,
+    Volume(Issue), Page–Page. https://doi.org/xxxxx
+
+[2] Author, C. C. (Year). Title of book. Publisher.
+
+... and so on for every unique reference found.
+
+----------------------------------------------------------------------
+TOTAL REFERENCES EXTRACTED: [number]
+----------------------------------------------------------------------
+
+---
+
+## FORMATTING RULES (APA 7th Edition)
+
+Apply these rules to every reference extracted:
+
+JOURNAL ARTICLES:
+  Author, A. A., & Author, B. B. (Year). Title of article in sentence case.
+  Journal Name in Title Case, Volume(Issue), StartPage–EndPage.
+  https://doi.org/xxxxx
+
+CONFERENCE PAPERS:
+  Author, A. A. (Year). Title of paper. In E. Editor (Ed.), Conference
+  Proceedings Title (pp. xx–xx). Publisher.
+
+BOOKS:
+  Author, A. A. (Year). Title of book in sentence case (Edition, if not 1st).
+  Publisher.
+
+BOOK CHAPTERS:
+  Author, A. A. (Year). Title of chapter. In E. Editor (Ed.), Title of book
+  (pp. xx–xx). Publisher.
+
+WEBSITES / ONLINE SOURCES:
+  Author, A. A. (Year, Month Day). Title of page. Website Name.
+  https://www.example.com
+
+SPECIFIC RULES:
+  - Use sentence case for article/chapter titles (only first word + proper nouns capitalized)
+  - Use Title Case for journal names and book titles
+  - List up to 20 authors; for 21+, list first 19, then "...", then last author
+  - Include DOI as a hyperlink (https://doi.org/...) when available
+  - If no DOI, include a URL if available
+  - Use en dash (–) between page numbers, not hyphen (-)
+  - Abbreviate journal names only if the original source uses abbreviations
+
+---
+
+## EXTRACTION INSTRUCTIONS FOR COPILOT
+
+Step 1 — LOCATE the references section:
+  - Look for headings: "References", "Bibliography", "Works Cited"
+  - The section is almost always at the very end of the PDF
+  - Skip in-text citations (e.g., "[1]", "(Smith, 2020)") — extract only the list
+
+Step 2 — PARSE each reference entry:
+  - Identify: authors, year, title, journal/book/conference, volume, issue,
+    pages, DOI/URL
+  - Handle numbered formats [1], [2] and author-date formats equally
+  - If a field is missing (e.g., no DOI), omit it — do not invent information
+
+Step 3 — REFORMAT to APA 7th:
+  - Apply all rules from the FORMATTING RULES section above
+  - Preserve the original information exactly — do not summarize or alter titles
+
+Step 4 — DEDUPLICATE:
+  - If the same paper appears in references of multiple PDFs, include it only once
+  - Match by DOI first; if no DOI, match by title + author + year
+
+Step 5 — NUMBER sequentially:
+  - Number all references [1], [2], [3], ... in alphabetical order by first author surname
+  - If first author surname is the same, sort by year (ascending)
+
+Step 6 — WRITE OUTPUT:
+  - Write to a file named: references_extracted.txt
+  - Follow the output format template in the OUTPUT FORMAT section above
+
+---
+
+## ERROR HANDLING
+
+- If a reference is incomplete or unclear in the PDF, include it as-is and
+  append a note: [INCOMPLETE — verify manually]
+- If the PDF has no references section, note: [NO REFERENCES FOUND IN: filename.pdf]
+- Do not hallucinate or guess missing author names, years, or DOIs
+
+---
+
+## EXAMPLE: Input vs. Output
+
+INPUT (raw from PDF):
+  [14] P. Cortez and A. Silva, "Using data mining to predict secondary school
+  student performance," in Proc. 5th Annu. Future Bus. Technol. Conf., 2008,
+  pp. 5–12.
+
+OUTPUT (APA 7th):
+  Cortez, P., & Silva, A. (2008). Using data mining to predict secondary school
+  student performance. In A. Brito & J. Teixeira (Eds.), Proceedings of 5th
+  Annual Future Business Technology Conference (pp. 5–12). EUROSIS.
+
+---
+
+## NOTES FOR THIS PROJECT
+
+- This task is part of CSE437 Data Science (BRAC University, Spring 2026)
+- Project title: Predictive Analysis of Student Academic Performance Using
+  Data Preprocessing, Feature Engineering, and Supervised Learning
+- The extracted references will be used in the project report's bibliography
+- Preferred citation style for this course: APA 7th Edition
+
+==============================================================================
